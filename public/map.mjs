@@ -162,7 +162,15 @@ async function saveRoute(asCopy=false){
  try{
   const saved=await request(payload.revision?'/api/routes/'+payload.id:'/api/routes',{method:payload.revision?'PUT':'POST',body:JSON.stringify(payload)});
   libraryEpoch++;libraryError='';routes=routes.filter(r=>r.id!==saved.id);routes.unshift(saved);selectedId=saved.id;saving=false;finishEditor();notice('Route saved for both of you.');
- }catch(error){saving=false;if(error.status===409){$('save-copy').hidden=false;refreshRoutes();}notice(error.message,true,12000);touch();updateEditor();}
+ }catch(error){
+  saving=false;
+  if(error.status===409){
+   // Keep the copy ID for ambiguous failures, but release it after a confirmed conflict.
+   if(asCopy)delete draft.copyId;
+   $('save-copy').hidden=false;refreshRoutes();
+  }
+  notice(error.message,true,12000);touch();updateEditor();
+ }
 }
 async function deleteRoute(route){
  if(saving||deleting||!confirm(`Delete “${route.name}” for both of you?`))return;
