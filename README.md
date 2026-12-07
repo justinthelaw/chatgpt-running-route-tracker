@@ -2,7 +2,11 @@
 
 ## Purpose
 
-A mobile-friendly running route tracker for deploying to **ChatGPT Sites** and customizing to your preferences. This public source mirror follows Lyndsey and Justin’s Running Routes, with Roux marking the visitor’s location. It includes no saved routes, landmarks, or private deployment settings.
+A mobile-friendly running route tracker for deploying to **ChatGPT Sites** and customizing to your preferences. This public source mirror follows Lyndsey and Justin’s Running Routes, with Roux marking the visitor’s location. It starts without saved routes, landmarks, or private deployment settings.
+
+![Two synthetic running routes on the San Juan map](docs/images/san-juan-demo-routes.jpg)
+
+*Demo routes drawn for illustration, not navigation.*
 
 ## Usage
 
