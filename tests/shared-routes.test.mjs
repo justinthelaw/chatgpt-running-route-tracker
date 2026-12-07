@@ -78,6 +78,18 @@ test('authorized collaborators share CRUD, stale edits are rejected, and deletio
   assert.equal((await call('owner-example','/api/routes')).data.routes[0].status,'to_run');
   assert.equal((await call('editor-example',statusPath,'DELETE',{revision:5})).status,200);
   assert.deepEqual((await call('owner-example','/api/routes')).data.routes,[]);
+  assert.equal((await call('owner-example','/api/routes','POST',route)).status,409,
+    'a retry after a collaborator deletes the route must not recreate it');
+  assert.deepEqual((await call('editor-example','/api/routes')).data.routes,[]);
+  assert.equal((await call('editor-example',statusPath,'PUT',{...route,revision:6})).status,409);
+  assert.equal((await call('editor-example',statusPath,'PATCH',{status:'ran',revision:6})).status,409);
+  assert.equal((await call('editor-example',statusPath,'DELETE',{revision:6})).status,409);
+  const tombstone=await database.prepare('SELECT data,created_by,updated_by,created_at,updated_at,deleted_at FROM routes WHERE id=?').bind(route.id).first();
+  assert.ok(tombstone.deleted_at > 0);
+  assert.deepEqual(JSON.parse(tombstone.data),{});
+  assert.deepEqual([tombstone.created_by,tombstone.updated_by,tombstone.created_at,tombstone.updated_at],['','',0,0]);
+  assert.equal((await call('owner-example','/api/routes','POST',{...route,id:'test-new-copy-123'})).status,201,
+    'the same route can be saved as a new copy with a fresh ID');
   assert.equal((await call('owner-example','/api/routes','POST',{...route,color:'not-a-color'})).status,400);
   assert.equal((await call('owner-example','/api/routes','POST',{...route,status:'done'})).status,400);
   assert.equal((await call('owner-example','/api/route-path','POST',{from:[0,0],to:[0,120]})).status,400);

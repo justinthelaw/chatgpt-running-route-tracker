@@ -7,6 +7,7 @@ export const routes = sqliteTable('routes', {
   revision: integer('revision').notNull().default(1),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
+  deletedAt: integer('deleted_at'),
 });
 export const apiCache = sqliteTable('api_cache', {
   key: text('key').primaryKey(), data: text('data').notNull(), expiresAt: integer('expires_at').notNull(),

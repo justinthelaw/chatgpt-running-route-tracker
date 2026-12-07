@@ -1,0 +1,1 @@
+ALTER TABLE `routes` ADD `deleted_at` integer;
