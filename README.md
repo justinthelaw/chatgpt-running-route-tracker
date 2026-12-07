@@ -14,6 +14,10 @@ A mobile-friendly running route tracker for deploying to **ChatGPT Sites** and c
 - Save landmarks and share routes through your own Site.
 - OpenStreetMap, Photon, and Valhalla provide maps, place search, and walking directions. Avoid sending sensitive addresses or route points to these public services.
 
+Local demo: draw a Central Park loop with **Follow paths**, save it, reopen it, and mark it **Ran**.
+
+https://github.com/user-attachments/assets/0b4fa013-a172-402d-9abb-ca667eeb690b
+
 ## Deployment
 
 Point ChatGPT with Sites access, or your Dot if Sites is available there, at this repo:
