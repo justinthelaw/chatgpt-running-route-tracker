@@ -1,13 +1,15 @@
 # ChatGPT Running Route Tracker
 
-This is the public, source-only mirror of Lyndsey and Justin’s Running Routes. The maintained defaults show their current design, including Roux as the current-location marker. The original deployment and its records are separate and private.
+This public source mirror follows Lyndsey and Justin’s Running Routes, with Roux as the current-location marker. The original deployment and its records stay private.
 
 ## Set up a personal copy
 
-1. Ask the owner for a Site name, preferred look and a current-location marker. Customize the marker to match their Dot, pet, or any character they choose; use an owner-approved asset. Use the safe appearance values in `.env.example` as a reference. Keep them in sync with `public/site-config.mjs`, the runtime configuration, and place the image in `public/`. Keep the marker centered on the visitor’s actual browser location, and never use someone else’s location.
-2. Use the current Sites tools to create a **new, owner-private** Site and a new D1 database with binding `DB`. Start empty, not from another Site’s data. Register and configure the new project ID in the **private deployment checkout** only. The public `.openai/hosting.json` deliberately has no project ID.
-3. Build, apply the schema migrations to the new database, and deploy privately through Sites. Verify that an uninvited visitor cannot access it. Leave the Site owner-only unless the owner explicitly names the people they want to share it with and what access each should have. Use Sites sharing, not a public link as a substitute for invitations. Verify access; collaborators who can edit shared routes can alter or delete them.
-4. Test drawing and saving a route, switching its status, reloading, and adding and removing a landmark. Check that location permission is optional, the customized marker shows only after location is available, and the UI works on a phone. Test with synthetic coordinates, not anyone’s actual routes.
+| Step | What to do |
+| --- | --- |
+| Customize | Ask for the Site name, appearance, and location marker. Use the owner’s Dot or preferred character and an approved image in `public/`. Sync `.env.example` with `public/site-config.mjs`, the runtime configuration. Center the marker on the visitor’s actual location; never use someone else’s. |
+| Create | Register a new owner-private Site and an empty D1 database bound as `DB`. Set the new project ID in the private deployment checkout only. |
+| Deploy | Build, apply migrations to the new database, and deploy privately through Sites. Verify an uninvited visitor cannot open it. Invite only people the owner explicitly names and grant only the requested roles. Editors can alter or delete shared routes. |
+| Test | Try drawing, saving, changing status, reloading, and adding and removing a landmark. Check phone layout and optional geolocation. Use synthetic coordinates and verify the customized marker only appears after the location is available. |
 
 ## Maintain the public mirror
 
@@ -21,3 +23,8 @@ This is the public, source-only mirror of Lyndsey and Justin’s Running Routes.
 - Watch CI on the latest PR commit and fix root causes until green. Retry only likely transient failures, with a reasonable limit. Reduce runtime and flakiness without dropping meaningful behavioral coverage. Do not skip or weaken checks.
 - Run Codex Code Review on the latest commit. Fix valid P0/P1 findings and rerun review until none remain. For an invalid finding, reply with the evidence and rationale, then resolve the thread.
 - After authorization to merge, use a signed squash commit on `main`. PR commits may be unsigned; verify the squash signature and post-merge CI.
+
+## Documentation style
+
+- Put any prose introduction at the top of its section and limit it to 2–3 sentences. Prefer bullets for steps or facts, tables for comparisons, and Mermaid for flows or relationships.
+- Keep commands, test cases, and examples intact. Remove repetition, preserve useful detail, and use consistent, descriptive headings.
