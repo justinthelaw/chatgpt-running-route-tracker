@@ -4,19 +4,15 @@
 
 A mobile-friendly running route tracker for deploying to **ChatGPT Sites** and customizing to your preferences. This public source mirror follows Lyndsey and Justin’s Running Routes, with Roux marking the visitor’s location. It starts without saved routes, landmarks, or private deployment settings.
 
-![Two synthetic running routes on the San Juan map](docs/images/san-juan-demo-routes.jpg)
-
-*Demo routes drawn for illustration, not navigation.*
-
 ## Usage
 
 - Draw routes along walking paths or freehand; save, color, and mark them **Ran** or **To Run**.
 - Save landmarks and share routes through your own Site.
 - OpenStreetMap, Photon, and Valhalla provide maps, place search, and walking directions. Avoid sending sensitive addresses or route points to these public services.
 
-Local demo: draw a Central Park loop with **Follow paths**, save it, reopen it, and mark it **Ran**.
+Local demo: draw two Central Park loops with **Follow paths**, change the second route’s color, and mark it **Ran**. Roux shows a simulated location.
 
-https://github.com/user-attachments/assets/0b4fa013-a172-402d-9abb-ca667eeb690b
+https://github.com/user-attachments/assets/d3ed4432-fa42-4e6c-a8b8-c3ff15b8ff5a
 
 ## Deployment
 
