@@ -15,3 +15,9 @@ This is the public, source-only mirror of Lyndsey and Justin’s Running Routes.
 - Do not deploy to, change access on, or run migrations against an existing private Site from this repository. The private deployment workflow stays separate.
 - Run `npm ci`, `npm run lint`, `npm run build`, and `npm test`. Review the public diff, including assets, config and migrations, before pushing. Preserve third-party notices in `public/vendor/` and `scripts/vite/`.
 - The APIs trust identity set by the Sites gateway. Do not deploy this worker directly to another host or accept an identity header from the browser without adding and verifying that host’s real authentication and access checks.
+
+## PR validation
+
+- Watch required CI on the latest PR commit. Diagnose and fix failures; rerun checks until green. Never bypass or weaken a check to get a pass.
+- Run Codex Code Review on the latest commit. Fix valid P0/P1 findings and rerun review until none remain. For an invalid finding, reply with the evidence and rationale, then resolve the thread.
+- After authorization to merge, use a signed squash commit on `main`. PR commits may be unsigned; verify the squash signature and post-merge CI.
