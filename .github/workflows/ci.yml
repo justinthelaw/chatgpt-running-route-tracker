@@ -5,9 +5,10 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node: ['22.13.0', '24']
     steps:
@@ -20,3 +21,14 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+  check:
+    name: check
+    needs: test
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require the full Node.js matrix to pass
+        env:
+          MATRIX_RESULT: ${{ needs.test.result }}
+        run: test "$MATRIX_RESULT" = success
