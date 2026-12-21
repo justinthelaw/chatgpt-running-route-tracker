@@ -14,27 +14,14 @@ Local demo: draw two Central Park loops with **Follow paths**, change the second
 
 https://github.com/user-attachments/assets/d3ed4432-fa42-4e6c-a8b8-c3ff15b8ff5a
 
+## Quick start
+
+[Run and debug locally](CONTRIBUTING.md#reproduce-locally-and-find-the-code).
+
 ## Deployment
 
-Point ChatGPT with Sites access, or your Dot if Sites is available there, at this repo:
+[Deploy a new private Site or plan an authorized update or recovery](docs/RELEASE.md).
 
-> Read AGENTS.md. Set up a new private ChatGPT Site from this tracker, with a fresh database. Call it [name], use [colors], and use [my Dot or chosen character] as the location marker. Keep it private to me until I tell you who to invite.
+## Contribute
 
-| Step | What to do |
-| --- | --- |
-| Customize | Start with [the example settings](.env.example) and edit [the runtime settings](public/site-config.mjs). Replace Roux with your own approved image if you like. |
-| Deploy privately | Follow [AGENTS.md](AGENTS.md) to create a fresh Site and database. Keep credentials and deployment settings out of GitHub. |
-| Invite | Share only with people you name. Leave it owner-only if it’s just for you. |
-
-## Develop locally
-
-- Use Node.js 22.13+ on the 22 line or Node.js 24+.
-- Run the checks below. The integration tests use local D1 and synthetic records.
-- See the [MIT license](LICENSE). Third-party files retain their own notices.
-
-```sh
-npm ci
-npm run lint
-npm run build
-npm test
-```
+See the [contributor guide](CONTRIBUTING.md) for local setup and issue reports, and the [security policy](SECURITY.md) for private reports. The project uses the [MIT license](LICENSE); third-party files retain their notices.
