@@ -10,11 +10,11 @@ A mobile-friendly running route tracker for deploying to **ChatGPT Sites** and c
 - Save landmarks and share routes through your own Site.
 - OpenStreetMap, Photon, and Valhalla provide maps, place search, and walking directions. Avoid sending sensitive addresses or route points to these public services.
 
-Local demo: draw and save two Central Park loops with **Free draw**, recolor the second with the color wheel, mark it **Ran**, and reload to check persistence. Roux shows a simulated location.
+Local demo: save a **Free draw** loop and a **Follow paths** route in Central Park, recolor the walking route with the color wheel, mark it **Ran**, and reload to check persistence. Roux shows a simulated location.
 
-[![Two saved Central Park routes, with the green Lake loop marked Ran](docs/demo/poster.jpg)](https://raw.githubusercontent.com/justinthelaw/chatgpt-running-route-tracker/0cdb28588b1a55897236992c8c70691745f73b38/docs/demo/running-route-tracker.mp4)
+https://github.com/user-attachments/assets/86e6d042-b389-4bc0-b1dc-f5ccf3b85037
 
-[Watch or download the 71-second demo](https://raw.githubusercontent.com/justinthelaw/chatgpt-running-route-tracker/0cdb28588b1a55897236992c8c70691745f73b38/docs/demo/running-route-tracker.mp4) · [Text walkthrough](docs/demo/README.md). Recorded continuously at normal speed.
+[Download the 84-second MP4](docs/demo/running-route-tracker.mp4) · [Text walkthrough](docs/demo/README.md). One continuous take at normal 1× speed.
 
 ## Quick start
 

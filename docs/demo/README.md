@@ -1,43 +1,44 @@
 # Running Route Tracker demo
 
-Two synthetic Central Park routes are drawn and saved through the public app, with a simulated Roux location. This is one continuous take at normal speed.
+One **Free draw** loop and one **Follow paths** route in Central Park, recorded continuously at normal 1× speed. Roux shows a simulated location.
 
-[![Two saved Central Park routes, with the green Lake loop marked Ran](poster.jpg)](https://raw.githubusercontent.com/justinthelaw/chatgpt-running-route-tracker/0cdb28588b1a55897236992c8c70691745f73b38/docs/demo/running-route-tracker.mp4)
+[Download the MP4](running-route-tracker.mp4). If playback is unavailable, use the text walkthrough below.
 
-[Download the MP4](https://raw.githubusercontent.com/justinthelaw/chatgpt-running-route-tracker/0cdb28588b1a55897236992c8c70691745f73b38/docs/demo/running-route-tracker.mp4). If video playback is unavailable, use the text walkthrough below.
+![Blue free-drawn Sheep Meadow loop and green walking route around the Lake](poster.jpg)
 
 ## Walkthrough
 
-1. Roux appears at a simulated location in Central Park. The route library starts empty.
-2. Use **New route** and **Free draw** to draw and save **Sheep Meadow loop**.
-3. Draw and save the nearby **Lake loop**.
-4. Edit Lake loop, drag the **color wheel** to green, and save the change.
-5. Open Lake loop and select **Ran**.
-6. Reload the app. Both routes remain saved; Lake loop retains its green color and Ran badge.
+1. Start with an empty route library and Roux at a simulated Central Park location.
+2. Choose **Free draw**, tap around Sheep Meadow, close the loop, and save **Sheep Meadow loop**. Its dashed lines connect the taps directly.
+3. Choose **Follow paths** and save **Lake paths**. Two genuine Valhalla pedestrian responses follow the Lake and Ramble paths, visibly bending around mapped features rather than joining taps with straight lines.
+4. Edit Lake paths, drag the **color wheel** to green, and save.
+5. Open Lake paths and select **Ran**. Pause on the saved confirmation.
+6. Reload. Both routes remain, and Lake paths retains its green color and Ran badge. Scroll back to the map overview.
 
-## Pacing
+## Timeline
 
-The take pauses at the decisions and results, while keeping pointer travel short. Times are approximate.
-
-| Time | Visible result |
+| Time | Visible action or result |
 | --- | --- |
-| 0:00–0:04 | Opening map and Roux location |
-| 0:15 and 0:32 | First and second saved routes |
-| 0:38–0:46 | Color wheel and green selection |
-| 0:53–0:56 | Confirmed Ran status |
-| 1:04–1:11 | Reloaded routes and persisted Ran badge |
+| 0:00–0:04 | Opening map and simulated Roux |
+| 0:06 | Free draw selected |
+| 0:21 | Sheep Meadow loop saved |
+| 0:23 | Follow paths selected |
+| 0:46 | Bent walking geometry saved |
+| 0:51–0:56 | Color wheel and green selection |
+| 1:05 | Ran confirmation |
+| 1:14 | Reloaded routes and persisted Ran badge |
+| 1:21 | Final map overview |
 
-## Format and checks
+## Recording and verification
 
-- 71.32 seconds; 1280 × 1000; H.264, 25 fps, YUV 4:2:0; MP4 with fast-start metadata.
-- Full-stream FFmpeg decoding and HTML5 playback, seeking, and end-of-video checks passed.
-- Both routes, the saved green color, and Ran status were verified after reload and through the local API.
-- Lint, type checking, production build, 23 unit/integration tests, and the mobile smoke test passed.
+- 84.44 seconds; 1280 × 1000; H.264, 25 fps, YUV 4:2:0; MP4 with fast-start metadata.
+- Recorded from the unmodified built public source at `d27ccb789bdb1d9900287fe40fc667340bc5560f`, using a disposable Playwright context and an empty local Miniflare D1 database. A synthetic gateway identity authorizes only local test requests.
+- Only the initial 10.04 seconds of startup were removed. The remaining take has no speed change, internal cuts, added frames, or overlays.
+- Both walking requests reached `valhalla1.openstreetmap.de` with `costing: pedestrian` and returned HTTP 200 during the take. Their 70 and 145 coordinates were saved through the app API. The segments deviate approximately 163 m and 123 m from their endpoint chords. No route response or saved route was seeded or stubbed.
+- Genuine OpenStreetMap tiles were cached during rehearsal through the computer's network proxy. The local worker adapter forwards real map-service requests; the application code is unchanged.
+- Reload and API assertions verified both routes, the green `#39bd79` color, and Ran status at revision 3. Timestamped UI text and sampled frames were compared with the walkthrough.
+- Lint, type checking, production build, 23 unit/integration tests, and the mobile smoke test passed. Full-stream decoding and browser playback checks cover the encoded MP4.
 
-## Recording
+No private Site, real location, account UI, or private saved data appears. The public repository's default title and Roux artwork remain unchanged.
 
-The recording uses the unmodified built public app at `f1d92e5bc1da8159735542c47cc032b28af1e017`, a disposable Playwright browser context, and an empty local Miniflare D1 database. A synthetic gateway identity authorizes the local test requests; no private Site, account UI, or real location is used.
-
-The MP4 removes only 7.56 seconds of initial startup and plays the remaining take at unchanged 1× speed, without internal cuts, added frames, or overlays. Genuine OpenStreetMap tiles are cached during rehearsal through the computer's network proxy; no fabricated map tiles, preloaded routes, or substituted API responses are used.
-
-The original public repository's default title and Roux artwork remain unchanged. Map attribution: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); see the repository's [license](../../LICENSE) and [vendor notices](../../public/vendor/).
+Map attribution: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). See the repository's [license](../../LICENSE), [vendor notices](../../public/vendor/), and [Vite shim notices](../../scripts/vite/).
