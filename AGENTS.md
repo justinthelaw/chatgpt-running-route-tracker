@@ -1,6 +1,6 @@
 # ChatGPT Running Route Tracker
 
-Use [CONTRIBUTING.md](CONTRIBUTING.md) for test commands and dependency policy, [README.md](README.md#deployment) for new private deployment, and [SECURITY.md](SECURITY.md) for private reporting and the Sites gateway trust boundary.
+Use [CONTRIBUTING.md](CONTRIBUTING.md) for test commands and dependency policy, [docs/RELEASE.md](docs/RELEASE.md#create-a-new-private-site) for new private deployment, and [SECURITY.md](SECURITY.md) for private reporting and the Sites gateway trust boundary.
 
 - Keep the family Site separate. Never deploy to it, change its access or migrate its database from this repo. Transfer reviewed source only, never private history, Site/account IDs or URLs, credentials, configuration, records, screenshots of saved data, or authentication state.
 - Use synthetic test data and preserve third-party notices in `public/vendor/` and `scripts/vite/`.
