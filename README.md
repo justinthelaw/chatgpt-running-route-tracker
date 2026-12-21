@@ -16,8 +16,11 @@ https://github.com/user-attachments/assets/d3ed4432-fa42-4e6c-a8b8-c3ff15b8ff5a
 
 ## Quick start
 
-- [Run and debug locally](CONTRIBUTING.md#reproduce-locally-and-find-the-code).
-- [Deploy a new private Site or plan an authorized update or recovery](docs/RELEASE.md). CI validates code; it does not deploy a Site.
+[Run and debug locally](CONTRIBUTING.md#reproduce-locally-and-find-the-code).
+
+## Deployment
+
+[Deploy a new private Site or plan an authorized update or recovery](docs/RELEASE.md).
 
 ## Contribute
 
