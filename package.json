@@ -11,8 +11,10 @@
     "build": "node scripts/run-framework.mjs build",
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:mobile": "node --test tests/mobile-smoke.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -35,6 +37,7 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.0",
     "miniflare": "5.20261201.0-beta",
+    "playwright": "1.66.1",
     "react-server-dom-webpack": "19.3.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
