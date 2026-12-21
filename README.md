@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/d3ed4432-fa42-4e6c-a8b8-c3ff15b8ff5a
 
 Point ChatGPT with Sites access, or your Dot if Sites is available there, at this repo:
 
-> Read the deployment steps below. Create a new owner-private ChatGPT Site with a fresh database. Call it [name], use [colors], and use [my Dot or chosen character] as the location marker. Keep it private until I tell you who to invite.
+> Follow the Deployment section of this repository’s README. Create a new owner-private ChatGPT Site with a fresh database. Call it [name], use [colors], and use [my Dot or chosen character] as the location marker. Keep it private until I tell you who to invite.
 
 | Step | What to do |
 | --- | --- |

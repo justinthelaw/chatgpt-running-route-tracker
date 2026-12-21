@@ -18,6 +18,8 @@ npx playwright install --only-shell chromium
 npm run test:mobile
 ```
 
+If Chromium needs system libraries on Linux, run `npx playwright install --with-deps --only-shell chromium` instead of the install command above.
+
 Integration and mobile tests use fresh local D1 databases and synthetic identities. The mobile smoke exercises the built app without live map services: deny location, draw and save a run, mark it Ran, and check it in a fresh browser context. For PR review and merge gates, see [AGENTS.md](AGENTS.md#pr-validation).
 
 ## Maintain dependencies
