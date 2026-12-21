@@ -6,6 +6,17 @@ Use Node.js 22.13+ on the 22 line or Node.js 24+. The public repository is a sou
 
 Open a [public issue](https://github.com/justinthelaw/chatgpt-running-route-tracker/issues/new/choose) for a non-sensitive bug. Include the browser or Node version, expected and actual behavior, and minimal reproduction steps with synthetic coordinates. Use the [security policy](SECURITY.md) for security or privacy reports.
 
+## Reproduce locally and find the code
+
+After `npm ci`, run `npm run dev` and open [localhost:5173](http://localhost:5173/) for the UI. To reproduce a save or storage problem without a Site, use the local tests below; they apply the migrations to an empty database.
+
+- **UI and route behavior:** [page markup](lib/html.ts) and [browser modules](public/).
+- **Worker and APIs:** [worker entry](worker/index.ts), [request handlers](app/api/) and [shared logic](lib/).
+- **Storage:** [D1 schema](db/schema.ts) and [migrations](drizzle/).
+- **Tests:** [unit, worker integration and mobile smoke](tests/).
+
+Extend existing shared modules rather than copying behavior. Test at the boundary that changed: a function, an API response, or a browser interaction.
+
 ## Check a change
 
 ```sh
