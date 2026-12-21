@@ -2,9 +2,9 @@
 
 This candidate demonstrates the public app with synthetic Central Park routes and a simulated Roux location. It does not replace the existing README video; replacement awaits approval.
 
-[![Two saved Central Park routes, with the green Lake loop marked Ran](poster.jpg)](https://raw.githubusercontent.com/justinthelaw/chatgpt-running-route-tracker/bdc35ed9fc4eff194e595d22121c4095ff6c2e4b/docs/demo/running-route-tracker.mp4)
+[![Two saved Central Park routes, with the green Lake loop marked Ran](poster.jpg)](https://raw.githubusercontent.com/justinthelaw/chatgpt-running-route-tracker/74cee55792ccdc69d94da1b63b05539f6aa0cb61/docs/demo/running-route-tracker.mp4)
 
-[Download the MP4](https://raw.githubusercontent.com/justinthelaw/chatgpt-running-route-tracker/bdc35ed9fc4eff194e595d22121c4095ff6c2e4b/docs/demo/running-route-tracker.mp4). If video playback is unavailable, use the text walkthrough below.
+[Download the MP4](https://raw.githubusercontent.com/justinthelaw/chatgpt-running-route-tracker/74cee55792ccdc69d94da1b63b05539f6aa0cb61/docs/demo/running-route-tracker.mp4). If video playback is unavailable, use the text walkthrough below.
 
 ## Walkthrough
 
