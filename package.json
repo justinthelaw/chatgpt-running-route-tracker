@@ -22,8 +22,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.1",
-    "@cloudflare/workers-types": "5.20261203.1",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@cloudflare/workers-types": "5.20261223.1",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.3",
     "@types/node": "22.20.8",
@@ -36,14 +36,14 @@
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.1",
-    "miniflare": "5.20261201.0-beta",
+    "miniflare": "5.20261217.1",
     "playwright": "1.66.1",
     "react-server-dom-webpack": "19.3.1",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "typescript-eslint": "8.77.0",
     "vinext": "1.4.9",
     "vite": "8.4.6",
-    "wrangler": "4.171.0"
+    "wrangler": "4.177.0"
   },
   "type": "module",
   "overrides": {
